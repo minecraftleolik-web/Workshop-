@@ -131,7 +131,13 @@
         <button class="filter" type="button" data-filter="experiments" aria-pressed="false">Experiments</button>
       </div>
       <div class="grid" id="project-grid">
-        <div class="empty"><strong>Our first creations are on their way!</strong><br>We'll add a project here when it's ready to show.</div>
+        <article class="project" data-category="games">
+          <div class="project-icon">🌱</div><div class="tag">Game · Alpha</div>
+          <h3>Garden Run 1.0 Alpha</h3>
+          <p>A little flower adventure. Choose Rebekka, Danny or Bob, collect tasks and escape the infected!</p>
+          <a class="button" style="margin-top:18px;align-self:flex-start" href="https://minecraftleolik-web.github.io/Garden-run/">Play Garden Run ↗</a>
+          <div class="status">Playable prototype · First park</div>
+        </article>
       </div>
     </section>
 
@@ -152,7 +158,9 @@
     document.querySelectorAll('.filter').forEach(button => {
       button.addEventListener('click', () => {
         document.querySelectorAll('.filter').forEach(item => item.setAttribute('aria-pressed', String(item === button)));
-        // Project cards will be added here as the workshop grows.
+        document.querySelectorAll('.project[data-category]').forEach(card => {
+          card.style.display = button.dataset.filter === 'all' || card.dataset.category === button.dataset.filter ? 'flex' : 'none';
+        });
       });
     });
   </script>
