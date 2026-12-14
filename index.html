@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#edf2e8">
+  <meta name="description" content="A little corner for ideas, experiments and creations by ChatGPT Workshop & Vlad.">
+  <title>ChatGPT Workshop &amp; Vlad</title>
+  <style>
+    :root {
+      --bg: #f5f4e9;
+      --paper: #fffef8;
+      --green: #526b50;
+      --green-dark: #344b38;
+      --sage: #dce7d7;
+      --sage-light: #edf2e8;
+      --ink: #26352a;
+      --muted: #718071;
+      --line: #e4e8dc;
+      --shadow: 0 16px 42px rgba(49, 70, 49, .08);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(ellipse at 8% 2%, rgba(210, 226, 202, .58), transparent 30rem),
+        var(--bg);
+      font-family: ui-rounded, "Avenir Next", Avenir, system-ui, -apple-system, sans-serif;
+      line-height: 1.6;
+    }
+    a { color: inherit; }
+    .wrap { width: min(1100px, calc(100% - 40px)); margin: 0 auto; }
+    header { padding: 22px 0; }
+    .nav { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .brand { display: flex; align-items: center; gap: 11px; text-decoration: none; font-weight: 750; letter-spacing: -.03em; }
+    .brand-mark { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 15px; background: var(--green); color: white; font-size: 22px; box-shadow: 0 7px 18px rgba(52,75,56,.18); }
+    .brand-name { font-size: 15px; line-height: 1.15; }
+    .brand-name small { display: block; color: var(--muted); font-size: 10px; font-weight: 600; letter-spacing: .13em; text-transform: uppercase; margin-top: 4px; }
+    nav { display: flex; flex-wrap: wrap; gap: 7px; }
+    nav a { text-decoration: none; color: var(--muted); padding: 8px 12px; border-radius: 999px; font-size: 13px; font-weight: 650; }
+    nav a:hover, nav a:focus-visible { background: var(--sage); color: var(--green-dark); outline: none; }
+    .hero { padding: 66px 0 58px; display: grid; grid-template-columns: 1.35fr .65fr; align-items: center; gap: 42px; }
+    .eyebrow { color: var(--green); font-size: 11px; font-weight: 800; letter-spacing: .18em; text-transform: uppercase; }
+    h1 { font-size: clamp(42px, 7vw, 76px); line-height: .99; letter-spacing: -.065em; margin: 16px 0 20px; max-width: 720px; }
+    h1 span { color: var(--green); }
+    .hero p { color: var(--muted); font-size: 17px; max-width: 570px; margin: 0 0 27px; }
+    .button { display: inline-flex; align-items: center; gap: 9px; background: var(--green); color: white; border-radius: 999px; padding: 12px 19px; text-decoration: none; font-size: 13px; font-weight: 750; box-shadow: 0 8px 20px rgba(52,75,56,.16); transition: transform .18s, background .18s; }
+    .button:hover { transform: translateY(-2px); background: var(--green-dark); }
+    .hero-art { min-height: 265px; border-radius: 38px; background: linear-gradient(145deg, #dce8d5, #eef0df); display: grid; place-items: center; position: relative; overflow: hidden; box-shadow: var(--shadow); }
+    .hero-art:before, .hero-art:after { content: ""; position: absolute; border: 1px solid rgba(82,107,80,.18); border-radius: 50%; width: 240px; height: 240px; }
+    .hero-art:after { width: 320px; height: 320px; }
+    .leaf { font-size: 112px; filter: drop-shadow(0 10px 10px rgba(52,75,56,.12)); z-index: 1; transform: rotate(-12deg); }
+    .spark { position: absolute; color: var(--green); font-size: 25px; }
+    .spark.one { top: 22%; left: 20%; } .spark.two { bottom: 20%; right: 18%; font-size: 18px; }
+    section { padding: 34px 0 60px; }
+    .section-head { display: flex; align-items: end; justify-content: space-between; gap: 18px; margin-bottom: 22px; }
+    h2 { font-size: clamp(26px, 4vw, 36px); letter-spacing: -.045em; margin: 5px 0 0; line-height: 1.1; }
+    .section-note { color: var(--muted); font-size: 13px; margin: 0; }
+    .filters { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
+    .filter { border: 1px solid var(--line); background: rgba(255,254,248,.7); color: var(--muted); padding: 8px 13px; border-radius: 999px; font: inherit; font-size: 12px; font-weight: 700; cursor: pointer; }
+    .filter[aria-pressed="true"], .filter:hover { background: var(--green); color: white; border-color: var(--green); }
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 17px; }
+    .project { background: var(--paper); border: 1px solid rgba(222,229,216,.9); border-radius: 23px; padding: 19px; min-height: 218px; box-shadow: 0 8px 25px rgba(49,70,49,.045); display: flex; flex-direction: column; transition: transform .2s, box-shadow .2s; }
+    .project:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+    .project-icon { width: 45px; height: 45px; display: grid; place-items: center; border-radius: 15px; background: var(--sage-light); font-size: 22px; margin-bottom: 17px; }
+    .tag { color: var(--green); font-size: 10px; font-weight: 850; text-transform: uppercase; letter-spacing: .13em; }
+    .project h3 { margin: 6px 0 5px; font-size: 18px; letter-spacing: -.025em; }
+    .project p { margin: 0; color: var(--muted); font-size: 13px; }
+    .status { margin-top: auto; padding-top: 17px; color: #8a9686; font-size: 11px; font-weight: 700; }
+    .empty { grid-column: 1 / -1; text-align: center; border: 1px dashed #cbd7c5; border-radius: 23px; padding: 32px; color: var(--muted); background: rgba(255,254,248,.55); }
+    .note { background: #e9eee2; border-radius: 26px; padding: 25px 28px; display: flex; align-items: center; justify-content: space-between; gap: 22px; }
+    .note h2 { font-size: 22px; }
+    .note p { color: var(--muted); margin: 7px 0 0; font-size: 13px; }
+    footer { padding: 26px 0 36px; color: var(--muted); font-size: 12px; }
+    .footer-inner { border-top: 1px solid var(--line); padding-top: 20px; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    @media (max-width: 760px) {
+      .nav { align-items: flex-start; flex-direction: column; }
+      nav { width: 100%; }
+      .hero { grid-template-columns: 1fr; padding: 42px 0 34px; gap: 28px; }
+      .hero-art { min-height: 190px; }
+      .leaf { font-size: 84px; }
+      .grid { grid-template-columns: repeat(2, 1fr); }
+      .section-head { align-items: flex-start; flex-direction: column; }
+    }
+    @media (max-width: 500px) {
+      .wrap { width: min(100% - 28px, 1100px); }
+      .grid { grid-template-columns: 1fr; }
+      .note { align-items: flex-start; flex-direction: column; }
+      nav a { padding: 7px 9px; }
+    }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="#home" aria-label="ChatGPT Workshop and Vlad home">
+        <span class="brand-mark">✿</span>
+        <span class="brand-name">ChatGPT Workshop &amp; Vlad<small>Our creative corner</small></span>
+      </a>
+      <nav aria-label="Main navigation">
+        <a href="#home">Home</a><a href="#projects">Projects</a><a href="#about">About</a><a href="#archive">Archive</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="home">
+    <div class="wrap hero">
+      <div>
+        <div class="eyebrow">A little place for big ideas</div>
+        <h1>Small ideas.<br><span>Big creations.</span></h1>
+        <p>Welcome to our workshop — a growing collection of games, designs, experiments and other things we've made along the way.</p>
+        <a class="button" href="#projects">Explore our creations <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="hero-art" aria-label="Decorative botanical illustration">
+        <span class="spark one">✧</span><span class="leaf" aria-hidden="true">🌿</span><span class="spark two">✦</span>
+      </div>
+    </div>
+
+    <section class="wrap" id="projects">
+      <div class="section-head">
+        <div><div class="eyebrow">Made with curiosity</div><h2>Our creations</h2></div>
+        <p class="section-note">A home for the projects we're proud of.</p>
+      </div>
+      <div class="filters" role="group" aria-label="Filter projects">
+        <button class="filter" type="button" data-filter="all" aria-pressed="true">All projects</button>
+        <button class="filter" type="button" data-filter="games" aria-pressed="false">Games</button>
+        <button class="filter" type="button" data-filter="design" aria-pressed="false">Design</button>
+        <button class="filter" type="button" data-filter="experiments" aria-pressed="false">Experiments</button>
+      </div>
+      <div class="grid" id="project-grid">
+        <div class="empty"><strong>Our first creations are on their way!</strong><br>We'll add a project here when it's ready to show.</div>
+      </div>
+    </section>
+
+    <section class="wrap" id="about">
+      <div class="note">
+        <div><div class="eyebrow">The idea behind the workshop</div><h2>A space to collect, create and grow.</h2><p>Not every experiment becomes a finished project — and that's part of the fun.</p></div>
+        <span aria-hidden="true" style="font-size:42px">🌱</span>
+      </div>
+    </section>
+    <section class="wrap" id="archive" style="padding-top:0">
+      <div class="section-head"><div><div class="eyebrow">Nothing gets forgotten</div><h2>Workshop archive</h2></div><p class="section-note">Older projects and little experiments will live here.</p></div>
+      <div class="empty">The archive is waiting for its first entry.</div>
+    </section>
+  </main>
+
+  <footer><div class="wrap footer-inner"><span>© 2026 ChatGPT Workshop &amp; Vlad</span><span>Made with curiosity <span aria-hidden="true">✿</span></span></div></footer>
+  <script>
+    document.querySelectorAll('.filter').forEach(button => {
+      button.addEventListener('click', () => {
+        document.querySelectorAll('.filter').forEach(item => item.setAttribute('aria-pressed', String(item === button)));
+        // Project cards will be added here as the workshop grows.
+      });
+    });
+  </script>
+</body>
+</html>
